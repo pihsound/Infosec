@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>공무원 정보보안 기출 학습</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>공무원 정보보안 학습</h1>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="card-header">기출 학습 시작하기</div>
+      <div class="menu-grid">
+        <a href="quiz.html" class="menu-card">
+          <div class="icon">📝</div>
+          <div class="title">4지선다 퀴즈</div>
+          <div class="desc">실전 대비 객관식</div>
+        </a>
+        <a href="ox.html" class="menu-card">
+          <div class="icon">⭕❌</div>
+          <div class="title">O/X 퀴즈</div>
+          <div class="desc">개념 빠르게 점검</div>
+        </a>
+        <a href="dictionary.html" class="menu-card">
+          <div class="icon">📖</div>
+          <div class="title">키워드 사전</div>
+          <div class="desc">핵심 용어 정리</div>
+        </a>
+        <a href="stats.html" class="menu-card">
+          <div class="icon">📊</div>
+          <div class="title">학습 통계</div>
+          <div class="desc">진도·정답률</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">데이터 개요</div>
+      <div id="overview" class="stat-grid">
+        <div class="loading">불러오는 중...</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">사용 방법</div>
+      <p style="font-size:14px;line-height:1.8;color:var(--text-2)">
+        • <b>4지선다 퀴즈</b>: 출처·과목·연도를 선택하여 실전처럼 학습합니다.<br/>
+        • <b>O/X 퀴즈</b>: 각 보기를 진/위 카드로 변환해 빠르게 점검합니다.<br/>
+        • <b>키워드 사전</b>: 출제 빈도 순으로 핵심 용어를 정리합니다.<br/>
+        • <b>북마크·오답</b>: 모든 데이터는 브라우저에 저장됩니다.
+      </p>
+    </div>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script>
+    (async () => {
+      const qs = await DataStore.loadQuestions();
+      const el = document.getElementById('overview');
+      const bySubject = {};
+      qs.forEach(q => bySubject[q.subject] = (bySubject[q.subject]||0) + 1);
+      const has = qs.filter(q => q.correctAnswer >= 1).length;
+      const stats = Storage.getStats();
+      el.innerHTML = `
+        <div class="stat-card"><div class="stat-value">${qs.length}</div><div class="stat-label">전체 문제</div></div>
+        <div class="stat-card"><div class="stat-value">${has}</div><div class="stat-label">정답 있는 문제</div></div>
+        <div class="stat-card"><div class="stat-value">${Object.keys(bySubject).length}</div><div class="stat-label">과목 수</div></div>
+        <div class="stat-card"><div class="stat-value">${stats.totalSolved}</div><div class="stat-label">내 풀이 수</div></div>
+      `;
+    })();
+  </script>
+</body>
+</html>

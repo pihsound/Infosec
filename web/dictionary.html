@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>키워드 사전 — 공무원 정보보안</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a href="index.html" class="back-btn">← 홈</a>
+    <h1>키워드 사전</h1>
+  </header>
+
+  <main class="container">
+    <div class="search-bar">
+      <input type="text" id="search" placeholder="용어 또는 정의 검색..." />
+    </div>
+
+    <div class="card">
+      <div class="card-header">카테고리</div>
+      <div id="categories" class="chip-group"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">정렬</div>
+      <div class="form-row">
+        <label>기준</label>
+        <select id="sort-by">
+          <option value="frequency">출제 빈도순</option>
+          <option value="term">가나다순</option>
+          <option value="category">카테고리순</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="keyword-list" class="keyword-list"></div>
+  </main>
+
+  <!-- 상세 모달 -->
+  <div id="modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <div id="modal-term" style="font-size:20px;font-weight:700"></div>
+        <span class="modal-close" id="modal-close">×</span>
+      </div>
+      <div class="keyword-detail">
+        <div id="modal-meta" style="display:flex;gap:8px;align-items:center;margin-bottom:12px"></div>
+        <div id="modal-short" style="font-size:14px;color:var(--text-2);margin-bottom:8px"></div>
+        <div id="modal-full" class="keyword-full"></div>
+        <div class="card-header mt-24">관련 용어</div>
+        <div id="modal-related" class="chip-group"></div>
+        <div class="card-header mt-24">관련 기출문제 (<span id="modal-questions-count">0</span>개)</div>
+        <div id="modal-questions"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/dictionary.js"></script>
+</body>
+</html>

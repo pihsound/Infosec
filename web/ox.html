@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>O/X 퀴즈 — 공무원 정보보안</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a href="index.html" class="back-btn">← 홈</a>
+    <h1>O/X 퀴즈</h1>
+  </header>
+
+  <main class="container">
+    <section id="setup-view">
+      <div class="card">
+        <div class="card-header">시험 출처</div>
+        <div id="sources" class="chip-group"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">과목</div>
+        <div id="subjects" class="chip-group"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">연도 범위</div>
+        <div class="form-row">
+          <label>시작</label>
+          <select id="year-from"></select>
+        </div>
+        <div class="form-row">
+          <label>종료</label>
+          <select id="year-to"></select>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">옵션</div>
+        <div class="form-row">
+          <label>카드 수</label>
+          <select id="card-count">
+            <option value="10">10장</option>
+            <option value="20" selected>20장</option>
+            <option value="30">30장</option>
+            <option value="50">50장</option>
+          </select>
+        </div>
+      </div>
+      <div class="card text-center">
+        <button id="start-btn" class="btn btn-primary btn-large btn-full">시작</button>
+      </div>
+    </section>
+
+    <section id="ox-view" class="hidden">
+      <div class="quiz-progress">
+        <span id="prog-text"></span>
+        <span id="score-text"></span>
+      </div>
+      <div class="progress-bar"><div id="progress-fill" class="progress-fill" style="width:0%"></div></div>
+
+      <div class="ox-card">
+        <div class="question-meta" id="ox-meta"></div>
+        <div class="ox-statement" id="ox-statement"></div>
+        <div class="ox-buttons">
+          <button id="o-btn" class="ox-btn o">O</button>
+          <button id="x-btn" class="ox-btn x">X</button>
+        </div>
+        <div id="ox-explanation" class="hidden"></div>
+        <button id="next-btn" class="btn btn-primary btn-full mt-16 hidden">다음 →</button>
+      </div>
+    </section>
+
+    <section id="result-view" class="hidden">
+      <div class="card result-card">
+        <div style="font-size:48px">🎉</div>
+        <div class="result-score"><span id="res-correct">0</span> / <span id="res-total">0</span></div>
+        <div class="result-detail">정답률 <b id="res-percent">0</b>%</div>
+        <div class="flex gap-12 justify-center">
+          <button id="restart-btn" class="btn">다시 풀기</button>
+          <button id="back-btn" class="btn btn-primary">새 조건</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/ox.js"></script>
+</body>
+</html>
