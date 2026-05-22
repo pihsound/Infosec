@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>학습 통계 — 공무원 정보보안</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a href="index.html" class="back-btn">← 홈</a>
+    <h1>학습 통계</h1>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="card-header">전체 현황</div>
+      <div id="overall" class="stat-grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">과목별 정답률</div>
+      <div id="bysubject"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">북마크 / 오답</div>
+      <div class="form-row">
+        <label>북마크</label>
+        <span id="bookmark-count">0개</span>
+      </div>
+      <div class="form-row">
+        <label>오답 노트</label>
+        <span id="incorrect-count">0개</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">데이터 관리</div>
+      <button id="reset-stats" class="btn">통계 초기화</button>
+      <button id="reset-incorrect" class="btn">오답 노트 초기화</button>
+      <button id="reset-bookmark" class="btn">북마크 초기화</button>
+    </div>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script>
+    function render() {
+      const s = Storage.getStats();
+      const total = s.totalSolved;
+      const rate = total > 0 ? Math.round(s.totalCorrect / total * 100) : 0;
+
+      document.getElementById('overall').innerHTML = `
+        <div class="stat-card"><div class="stat-value">${total}</div><div class="stat-label">총 풀이 수</div></div>
+        <div class="stat-card"><div class="stat-value">${s.totalCorrect}</div><div class="stat-label">정답 수</div></div>
+        <div class="stat-card"><div class="stat-value">${rate}%</div><div class="stat-label">정답률</div></div>
+        <div class="stat-card"><div class="stat-value">${s.streakDays}</div><div class="stat-label">연속 학습일</div></div>
+      `;
+
+      const subjects = Object.entries(s.bySubject || {});
+      const bs = document.getElementById('bysubject');
+      if (subjects.length === 0) {
+        bs.innerHTML = '<div class="empty">아직 풀이 기록이 없습니다</div>';
+      } else {
+        bs.innerHTML = subjects.sort((a,b) => b[1].solved - a[1].solved).map(([sub, st]) => {
+          const r = st.solved > 0 ? Math.round(st.correct / st.solved * 100) : 0;
+          return `
+            <div style="padding:10px 0;border-bottom:1px solid var(--border)">
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+                <span style="font-weight:600">${sub}</span>
+                <span style="color:var(--text-2)">${st.correct} / ${st.solved} (${r}%)</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:${r}%"></div></div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('bookmark-count').textContent = Storage.getBookmarks().length + '개';
+      document.getElementById('incorrect-count').textContent = Storage.getIncorrect().length + '개';
+    }
+    document.getElementById('reset-stats').addEventListener('click', () => {
+      if (confirm('통계 데이터를 모두 초기화할까요?')) {
+        Storage.resetStats(); render();
+      }
+    });
+    document.getElementById('reset-incorrect').addEventListener('click', () => {
+      if (confirm('오답 노트를 초기화할까요?')) {
+        localStorage.removeItem(Storage.KEYS.incorrect); render();
+      }
+    });
+    document.getElementById('reset-bookmark').addEventListener('click', () => {
+      if (confirm('북마크를 모두 삭제할까요?')) {
+        localStorage.removeItem(Storage.KEYS.bookmarks); render();
+      }
+    });
+    render();
+  </script>
+</body>
+</html>

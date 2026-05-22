@@ -1,0 +1,1290 @@
+[
+  {
+    "term": "CIA",
+    "shortDefinition": "기밀성·무결성·가용성 — 정보보호의 3대 목표",
+    "fullDefinition": "Confidentiality(기밀성), Integrity(무결성), Availability(가용성)의 약자로, 정보보호의 핵심 3요소이다.\n            기밀성은 인가되지 않은 접근으로부터 정보를 보호하고, 무결성은 정보가 비인가 변경 없이 정확히 유지되도록 보장하며, 가용성은 인가된 사용자가 필요할 때 정보에 접근할 수 있도록 보장한다.\n            이 세 가지 목표는 상충될 수 있으며, 조직의 보안 정책은 이들 간의 적절한 균형을 추구해야 한다.",
+    "category": "정보보호 일반",
+    "relatedTerms": [
+      "기밀성",
+      "무결성",
+      "가용성"
+    ],
+    "examFrequency": 16
+  },
+  {
+    "term": "기밀성",
+    "shortDefinition": "인가되지 않은 접근으로부터 정보를 보호하는 성질",
+    "fullDefinition": "Confidentiality. 정보가 인가된 사용자에게만 공개되도록 보장하는 보안 속성이다.\n            암호화, 접근통제, 데이터 분류 등의 기법으로 구현한다.\n            대칭키/비대칭키 암호화가 기밀성의 핵심 기술이며, 네트워크에서는 TLS·IPsec 등이 전송 중 기밀성을 제공한다.",
+    "category": "정보보호 일반",
+    "relatedTerms": [
+      "CIA",
+      "무결성",
+      "가용성",
+      "AES",
+      "RSA"
+    ],
+    "examFrequency": 129
+  },
+  {
+    "term": "무결성",
+    "shortDefinition": "정보가 비인가 변경 없이 정확하게 유지되는 성질",
+    "fullDefinition": "Integrity. 정보가 전송·저장 과정에서 허가 없이 변경·삭제·생성되지 않았음을 보장하는 보안 속성이다.\n            해시 함수, MAC, 전자서명 등으로 검증한다.\n            무결성 중심 보안 모델로는 Biba 모델과 Clark-Wilson 모델이 대표적이다.",
+    "category": "정보보호 일반",
+    "relatedTerms": [
+      "CIA",
+      "기밀성",
+      "가용성",
+      "해시",
+      "MAC"
+    ],
+    "examFrequency": 175
+  },
+  {
+    "term": "가용성",
+    "shortDefinition": "인가된 사용자가 필요할 때 정보에 접근할 수 있는 성질",
+    "fullDefinition": "Availability. 시스템과 데이터가 필요한 시점에 정상적으로 사용 가능해야 한다는 보안 속성이다.\n            DoS/DDoS 공격은 가용성을 직접 위협하며, 이중화·백업·재해복구(DR)·부하분산 등으로 보장한다.\n            SLA(서비스 수준 협약)에서 가용성은 흔히 99.9% 이상의 가동률로 정의된다.",
+    "category": "정보보호 일반",
+    "relatedTerms": [
+      "CIA",
+      "기밀성",
+      "무결성",
+      "DoS",
+      "DDoS",
+      "백업"
+    ],
+    "examFrequency": 46
+  },
+  {
+    "term": "대칭키",
+    "shortDefinition": "암·복호화에 동일한 키를 사용하는 암호 방식",
+    "fullDefinition": "Symmetric Key Cryptography. 송·수신자가 동일한 비밀키를 공유하여 암·복호화하는 방식이다.\n            블록 암호(AES, DES, SEED)와 스트림 암호(RC4, ChaCha20)로 나뉜다.\n            공개키 방식보다 연산 속도가 빠르지만, 키 분배 문제가 핵심 과제이다.\n            n명이 상호 통신하려면 n(n-1)/2개의 키가 필요하다.",
+    "category": "대칭키 암호",
+    "relatedTerms": [
+      "AES",
+      "DES",
+      "블록 암호",
+      "공개키",
+      "비대칭키"
+    ],
+    "examFrequency": 96
+  },
+  {
+    "term": "AES",
+    "shortDefinition": "미국 표준 128비트 블록 대칭키 암호",
+    "fullDefinition": "Advanced Encryption Standard. 2001년 NIST가 Rijndael 알고리즘을 표준으로 채택한 대칭키 블록 암호다.\n            블록 크기는 128비트로 고정이며 키 길이는 128/192/256비트를 지원한다.\n            SPN(Substitution-Permutation Network) 구조를 사용하며, 라운드 수는 키 길이에 따라 10/12/14회이다.\n            DES를 대체하기 위해 설계되었고 현재 가장 널리 사용되는 표준 대칭키 암호이다.",
+    "category": "대칭키 암호",
+    "relatedTerms": [
+      "DES",
+      "블록 암호",
+      "ECB",
+      "CBC",
+      "CTR"
+    ],
+    "examFrequency": 96
+  },
+  {
+    "term": "DES",
+    "shortDefinition": "64비트 블록·56비트 키의 Feistel 구조 대칭키 암호",
+    "fullDefinition": "Data Encryption Standard. 1977년 미국 표준으로 채택된 대칭키 블록 암호이며 Feistel 구조를 사용한다.\n            블록 크기 64비트, 유효 키 길이 56비트(패리티 포함 64비트)로 설계되어 현재는 무차별 대입 공격에 취약하다.\n            16라운드의 Feistel 네트워크를 사용하며, 후속으로 3DES, 최종적으로 AES가 표준 자리를 이어받았다.",
+    "category": "대칭키 암호",
+    "relatedTerms": [
+      "AES",
+      "블록 암호",
+      "대칭키"
+    ],
+    "examFrequency": 67
+  },
+  {
+    "term": "블록 암호",
+    "shortDefinition": "고정 길이 블록 단위로 암·복호화하는 대칭 암호 계열",
+    "fullDefinition": "평문을 고정 크기(주로 64/128비트) 블록으로 나누어 암호화하는 대칭키 암호의 한 형태.\n            Feistel 구조(DES)와 SPN 구조(AES)가 대표적인 내부 구조이며,\n            블록 단위 처리 방식을 제어하기 위해 ECB/CBC/CFB/OFB/CTR 등의 운영 모드를 사용한다.\n            국산 블록 암호로는 SEED, ARIA, LEA, HIGHT 등이 있다.",
+    "category": "대칭키 암호",
+    "relatedTerms": [
+      "AES",
+      "DES",
+      "ECB",
+      "CBC",
+      "CTR",
+      "CFB",
+      "OFB"
+    ],
+    "examFrequency": 19
+  },
+  {
+    "term": "ECB",
+    "shortDefinition": "각 블록을 독립적으로 암호화하는 가장 단순한 운영 모드",
+    "fullDefinition": "Electronic Code Book 모드. 블록 단위로 동일한 키를 사용해 독립 암호화하므로\n            동일한 평문 블록은 항상 동일한 암호문을 생성한다. 이 때문에 패턴이 노출되기 쉽고\n            실사용에서는 권장되지 않는다. IV(초기화 벡터)를 사용하지 않는 유일한 기본 모드이다.",
+    "category": "대칭키 암호",
+    "relatedTerms": [
+      "블록 암호",
+      "CBC",
+      "CTR",
+      "AES"
+    ],
+    "examFrequency": 23
+  },
+  {
+    "term": "CBC",
+    "shortDefinition": "이전 암호문 블록과 XOR 후 암호화하는 체이닝 모드",
+    "fullDefinition": "Cipher Block Chaining 모드. 각 평문 블록을 이전 암호문 블록과 XOR한 뒤 암호화한다.\n            첫 블록에는 IV(초기화 벡터)를 사용하며, 동일 평문이라도 IV가 다르면 다른 암호문이 생성된다.\n            ECB의 패턴 노출 문제를 해결하지만, 순차 처리만 가능하여 병렬화가 어렵다.\n            SSL/TLS에서 널리 사용되었으나 패딩 오라클 공격에 취약점이 알려졌다.",
+    "category": "대칭키 암호",
+    "relatedTerms": [
+      "ECB",
+      "CTR",
+      "CFB",
+      "OFB",
+      "블록 암호"
+    ],
+    "examFrequency": 40
+  },
+  {
+    "term": "CFB",
+    "shortDefinition": "이전 암호문을 피드백하여 스트림처럼 동작하는 모드",
+    "fullDefinition": "Cipher Feedback 모드. 이전 암호문 블록을 암호화한 출력과 평문을 XOR하여 암호문을 생성한다.\n            블록 암호를 스트림 암호처럼 사용할 수 있으며, 블록 크기보다 작은 단위로도 암호화 가능하다.\n            암호화는 순차적이지만 복호화는 병렬 처리가 가능하다.",
+    "category": "대칭키 암호",
+    "relatedTerms": [
+      "CBC",
+      "OFB",
+      "CTR",
+      "블록 암호"
+    ],
+    "examFrequency": 23
+  },
+  {
+    "term": "OFB",
+    "shortDefinition": "키 스트림을 미리 생성하여 XOR하는 출력 피드백 모드",
+    "fullDefinition": "Output Feedback 모드. 암호화 함수의 출력을 다시 입력으로 피드백하여 키 스트림을 생성하고,\n            이를 평문과 XOR한다. 전송 오류가 해당 비트에만 영향을 주는 장점이 있지만,\n            같은 IV를 재사용하면 보안이 완전히 깨진다.",
+    "category": "대칭키 암호",
+    "relatedTerms": [
+      "CFB",
+      "CTR",
+      "CBC",
+      "블록 암호"
+    ],
+    "examFrequency": 12
+  },
+  {
+    "term": "CTR",
+    "shortDefinition": "카운터 값을 암호화하여 XOR하는 병렬 처리 가능 모드",
+    "fullDefinition": "Counter 모드. 순차적으로 증가하는 카운터 값을 암호화하여 키 스트림을 만들고, 평문과 XOR한다.\n            각 블록이 독립적으로 처리되므로 암·복호화 모두 완전한 병렬 처리가 가능하다.\n            임의 위치 블록에 직접 접근(Random Access)이 가능하며, 현대 시스템에서 가장 많이 권장되는 모드 중 하나이다.",
+    "category": "대칭키 암호",
+    "relatedTerms": [
+      "CBC",
+      "ECB",
+      "OFB",
+      "블록 암호"
+    ],
+    "examFrequency": 47
+  },
+  {
+    "term": "스트림 암호",
+    "shortDefinition": "비트/바이트 단위로 키 스트림과 XOR하여 암호화하는 방식",
+    "fullDefinition": "Stream Cipher. 의사 난수 생성기(PRNG)로 키 스트림을 만들어 평문과 비트 단위로 XOR한다.\n            블록 암호보다 구현이 간단하고 실시간 처리에 유리하다.\n            대표 알고리즘: RC4(현재 취약), ChaCha20, A5/1(GSM).\n            블록 암호의 CFB/OFB/CTR 모드도 사실상 스트림 암호처럼 동작한다.",
+    "category": "대칭키 암호",
+    "relatedTerms": [
+      "블록 암호",
+      "대칭키",
+      "CFB",
+      "OFB",
+      "CTR"
+    ],
+    "examFrequency": 4
+  },
+  {
+    "term": "공개키",
+    "shortDefinition": "공개키와 개인키 쌍을 사용하는 비대칭 암호 방식",
+    "fullDefinition": "Public Key Cryptography. 수학적으로 연관된 공개키(공개)와 개인키(비밀) 쌍을 사용한다.\n            공개키로 암호화하면 개인키로만 복호화(기밀성), 개인키로 서명하면 공개키로 검증(인증)할 수 있다.\n            대칭키의 키 분배 문제를 해결하지만 연산 속도가 느려, 실제로는 대칭키와 혼합(하이브리드)하여 사용한다.\n            대표 알고리즘: RSA, ECC, ElGamal, Diffie-Hellman.",
+    "category": "비대칭키 암호",
+    "relatedTerms": [
+      "RSA",
+      "대칭키",
+      "비대칭키",
+      "Diffie-Hellman",
+      "PKI"
+    ],
+    "examFrequency": 167
+  },
+  {
+    "term": "비대칭키",
+    "shortDefinition": "공개키 암호의 다른 이름 — 키 쌍이 서로 다른 암호 방식",
+    "fullDefinition": "Asymmetric Key Cryptography. 암호화 키와 복호화 키가 서로 다른(비대칭) 암호 방식이다.\n            수학적 난제(소인수분해, 이산대수, 타원곡선)에 안전성이 기반한다.\n            대칭키 대비 1000배 이상 느리므로, 일반적으로 세션키 교환이나 전자서명에 사용하고\n            실제 데이터 암호화는 대칭키로 처리하는 하이브리드 방식을 채택한다.",
+    "category": "비대칭키 암호",
+    "relatedTerms": [
+      "공개키",
+      "RSA",
+      "대칭키",
+      "Diffie-Hellman"
+    ],
+    "examFrequency": 10
+  },
+  {
+    "term": "RSA",
+    "shortDefinition": "소인수분해 문제에 기반한 대표적 공개키 암호",
+    "fullDefinition": "1977년 Rivest·Shamir·Adleman이 발표한 공개키 암호 알고리즘.\n            큰 수의 소인수분해가 계산적으로 어렵다는 사실에 안전성이 의존한다.\n            암·복호화와 전자서명에 모두 사용할 수 있으며, 일반적으로 2048비트 이상의 키를 권장한다.\n            키 생성: 두 큰 소수 p, q를 선택 → n=p×q, φ(n)=(p-1)(q-1) → 공개키 e와 개인키 d 계산.",
+    "category": "비대칭키 암호",
+    "relatedTerms": [
+      "공개키",
+      "PKI",
+      "전자서명",
+      "Diffie-Hellman"
+    ],
+    "examFrequency": 96
+  },
+  {
+    "term": "Diffie-Hellman",
+    "shortDefinition": "이산대수 문제 기반의 안전한 키 교환 프로토콜",
+    "fullDefinition": "1976년 Diffie와 Hellman이 제안한 최초의 공개키 기반 키 교환 알고리즘.\n            유한체 위의 이산대수 문제가 어렵다는 사실에 기반하며, 두 당사자가 사전 공유 비밀 없이\n            안전하게 동일한 세션 키를 생성할 수 있게 한다. TLS·IPsec 등의 핵심 구성 요소이다.\n            중간자 공격(MITM)에 취약하므로 인증과 함께 사용해야 한다.",
+    "category": "비대칭키 암호",
+    "relatedTerms": [
+      "RSA",
+      "TLS",
+      "IPsec",
+      "공개키"
+    ],
+    "examFrequency": 37
+  },
+  {
+    "term": "해시",
+    "shortDefinition": "가변 입력을 고정 길이 출력으로 변환하는 일방향 함수",
+    "fullDefinition": "암호학적 해시 함수는 일방향성, 충돌 저항성(약·강), 역상 저항성을 제공해야 한다.\n            입력 길이와 무관하게 고정 길이 다이제스트를 생성하며, 메시지 무결성 검증과\n            전자서명·MAC·비밀번호 저장 등에 광범위하게 사용된다.\n            대표 알고리즘: SHA-256, SHA-3. 이미 폐기된 MD5·SHA-1은 충돌 저항성이 깨졌다.",
+    "category": "해시·인증",
+    "relatedTerms": [
+      "SHA",
+      "MAC",
+      "전자서명",
+      "무결성"
+    ],
+    "examFrequency": 119
+  },
+  {
+    "term": "SHA",
+    "shortDefinition": "NIST 표준 해시 함수 계열 (SHA-1, SHA-2, SHA-3)",
+    "fullDefinition": "Secure Hash Algorithm. SHA-1(160비트, 폐기), SHA-2(SHA-256/384/512), SHA-3(Keccak)으로 발전했다.\n            SHA-256은 현재 가장 널리 사용되는 해시 함수로 블록체인(비트코인)에서도 핵심 역할을 한다.\n            SHA-3는 스펀지 구조를 사용하여 SHA-2와 완전히 다른 내부 구조를 가진다.",
+    "category": "해시·인증",
+    "relatedTerms": [
+      "해시",
+      "무결성",
+      "블록체인"
+    ],
+    "examFrequency": 10
+  },
+  {
+    "term": "MAC",
+    "shortDefinition": "공유 키 기반 메시지 인증 코드",
+    "fullDefinition": "Message Authentication Code. 송·수신자가 공유하는 대칭키와 메시지를 입력으로 하는\n            인증 코드로, 메시지의 무결성과 인증을 동시에 제공한다.\n            HMAC(해시 기반), CMAC(블록 암호 기반)이 대표적인 구현이다.\n            전자서명과 달리 공유키를 사용하므로 부인방지는 제공하지 않는다.",
+    "category": "해시·인증",
+    "relatedTerms": [
+      "해시",
+      "무결성",
+      "전자서명",
+      "HMAC"
+    ],
+    "examFrequency": 136
+  },
+  {
+    "term": "전자서명",
+    "shortDefinition": "인증·무결성·부인방지를 제공하는 디지털 서명",
+    "fullDefinition": "서명자의 개인키로 메시지 해시값을 암호화(서명)하고, 수신자는 공개키로 검증한다.\n            인증(Authentication), 무결성(Integrity), 부인방지(Non-repudiation)를 제공하지만\n            메시지 자체의 기밀성은 제공하지 않는다.\n            대표 알고리즘: RSA 서명, DSA, ECDSA, EdDSA.",
+    "category": "해시·인증",
+    "relatedTerms": [
+      "PKI",
+      "RSA",
+      "해시",
+      "공개키",
+      "인증서"
+    ],
+    "examFrequency": 98
+  },
+  {
+    "term": "PKI",
+    "shortDefinition": "공개키 기반 구조 — 인증서 발급·검증 체계",
+    "fullDefinition": "Public Key Infrastructure. 공개키 암호화를 실사용 가능하게 만드는 인증서 기반 체계다.\n            CA(인증기관)가 X.509 인증서를 발급하고, RA(등록기관)가 등록 절차를 담당하며,\n            폐기된 인증서는 CRL 또는 OCSP로 검증한다.\n            주요 구성: CA, RA, 인증서 저장소, CRL/OCSP.",
+    "category": "해시·인증",
+    "relatedTerms": [
+      "CA",
+      "RA",
+      "인증서",
+      "공인인증서",
+      "전자서명"
+    ],
+    "examFrequency": 26
+  },
+  {
+    "term": "CA",
+    "shortDefinition": "인증서를 발급·관리하는 인증기관",
+    "fullDefinition": "Certificate Authority. PKI에서 디지털 인증서를 발급하고 서명하는 신뢰기관이다.\n            최상위 Root CA의 자체 서명 인증서를 기반으로 계층적 신뢰 체계를 구성한다.\n            CA는 인증서 발급 시 소유자의 신원을 확인하고, 인증서 폐기(CRL 갱신)도 담당한다.\n            국내 공인 CA: KISA, 금융결제원, 한국정보인증 등.",
+    "category": "해시·인증",
+    "relatedTerms": [
+      "PKI",
+      "RA",
+      "인증서",
+      "공인인증서"
+    ],
+    "examFrequency": 261
+  },
+  {
+    "term": "RA",
+    "shortDefinition": "인증서 발급 요청을 검증·처리하는 등록기관",
+    "fullDefinition": "Registration Authority. PKI에서 CA를 대신하여 사용자의 신원 확인 및 인증서 발급 요청을 접수·검증하는 기관이다.\n            CA의 업무 부하를 분산하며, 인증서를 직접 서명하지는 않고 CA에 발급을 요청한다.\n            대면 확인, 본인 인증 절차 등을 담당하며, 각 기관이나 은행이 RA 역할을 수행하기도 한다.",
+    "category": "해시·인증",
+    "relatedTerms": [
+      "CA",
+      "PKI",
+      "인증서"
+    ],
+    "examFrequency": 281
+  },
+  {
+    "term": "인증서",
+    "shortDefinition": "공개키와 소유자 정보를 CA가 서명한 디지털 문서",
+    "fullDefinition": "X.509 디지털 인증서. 공개키의 소유자를 증명하기 위해 CA가 디지털 서명한 전자 문서이다.\n            포함 정보: 버전, 일련번호, 서명 알고리즘, 발급자(CA), 유효기간, 주체(소유자), 공개키, 확장 필드.\n            폐기 확인은 CRL(인증서 폐기 목록) 또는 OCSP(온라인 인증서 상태 프로토콜)로 수행한다.\n            HTTPS, 전자서명, VPN 등에서 핵심적으로 사용된다.",
+    "category": "해시·인증",
+    "relatedTerms": [
+      "CA",
+      "PKI",
+      "공인인증서",
+      "전자서명",
+      "TLS"
+    ],
+    "examFrequency": 122
+  },
+  {
+    "term": "공인인증서",
+    "shortDefinition": "법적 효력을 가진 국가 공인 전자서명용 인증서",
+    "fullDefinition": "공인된 CA가 발급하는 법적 효력을 가진 전자서명 인증서이다.\n            2020년 전자서명법 개정으로 공인인증서 제도가 폐지되고 공동인증서·민간인증서(PASS, 카카오 등)로 전환되었다.\n            기존 공인인증서는 RSA 2048비트 키를 사용하며, ActiveX 의존성이 주요 비판 대상이었다.",
+    "category": "해시·인증",
+    "relatedTerms": [
+      "CA",
+      "PKI",
+      "인증서",
+      "전자서명"
+    ],
+    "examFrequency": 15
+  },
+  {
+    "term": "패스워드",
+    "shortDefinition": "사용자 인증을 위한 비밀 문자열 기반 인증 수단",
+    "fullDefinition": "가장 기본적인 인증(What you know) 방식이다.\n            안전한 패스워드 관리: 솔트(Salt) 적용 해시 저장, 최소 길이·복잡도 정책, 주기적 변경, 다중 인증(MFA) 병행.\n            공격 유형: 사전 공격, 무차별 대입, 레인보우 테이블, 크리덴셜 스터핑.\n            bcrypt, scrypt, Argon2 등의 키 스트레칭 해시를 사용하면 무차별 대입을 효과적으로 지연시킬 수 있다.",
+    "category": "해시·인증",
+    "relatedTerms": [
+      "해시",
+      "OTP",
+      "Kerberos"
+    ],
+    "examFrequency": 86
+  },
+  {
+    "term": "OTP",
+    "shortDefinition": "매번 새로운 일회용 비밀번호를 생성하는 인증 방식",
+    "fullDefinition": "One-Time Password. 한 번만 사용 가능한 비밀번호로 재사용 공격을 방지한다.\n            방식: S/KEY(해시 체인), 시간 동기화(TOTP, RFC 6238), 챌린지-응답, 이벤트 기반(HOTP).\n            TOTP는 현재 시간을 시드로 사용하여 30초마다 새 코드를 생성하며, Google Authenticator 등에서 활용된다.",
+    "category": "해시·인증",
+    "relatedTerms": [
+      "패스워드",
+      "Kerberos",
+      "인증서"
+    ],
+    "examFrequency": 23
+  },
+  {
+    "term": "Kerberos",
+    "shortDefinition": "티켓 기반의 네트워크 인증 프로토콜",
+    "fullDefinition": "MIT에서 개발한 대칭키 기반 네트워크 인증 시스템이다.\n            구성 요소: KDC(Key Distribution Center) = AS(Authentication Server) + TGS(Ticket Granting Server).\n            인증 절차: ①사용자→AS로 인증 요청 → ②TGT(Ticket Granting Ticket) 발급 → ③TGT로 TGS에 서비스 티켓 요청 → ④서비스 티켓으로 서버 접근.\n            타임스탬프를 사용하여 재전송 공격을 방지하며, SSO(Single Sign-On)를 구현할 수 있다.",
+    "category": "해시·인증",
+    "relatedTerms": [
+      "커버로스",
+      "패스워드",
+      "대칭키"
+    ],
+    "examFrequency": 40
+  },
+  {
+    "term": "커버로스",
+    "shortDefinition": "Kerberos의 한국어 표기 — 티켓 기반 인증 프로토콜",
+    "fullDefinition": "Kerberos(커버로스)는 그리스 신화의 지옥문을 지키는 세 머리 개에서 이름을 따왔다.\n            세 머리는 인증의 세 주체(클라이언트, 서버, KDC)를 상징한다.\n            대칭키 암호를 기반으로 하며, 제3의 신뢰기관(TTP)인 KDC를 통해 상호 인증을 수행한다.\n            Windows Active Directory의 기본 인증 프로토콜이기도 하다.",
+    "category": "해시·인증",
+    "relatedTerms": [
+      "Kerberos",
+      "패스워드",
+      "대칭키"
+    ],
+    "examFrequency": 23
+  },
+  {
+    "term": "RADIUS",
+    "shortDefinition": "원격 사용자 인증·인가·과금을 위한 AAA 프로토콜",
+    "fullDefinition": "Remote Authentication Dial-In User Service. 네트워크 접근 시 중앙 집중식으로 인증(Authentication), 인가(Authorization), 과금(Accounting)을 처리하는 프로토콜이다.\n            UDP 포트 1812(인증)/1813(과금)을 사용하며, NAS(Network Access Server)가 RADIUS 서버에 인증을 위임한다.\n            무선랜 802.1X 인증, VPN 접속 인증 등에서 널리 사용된다.",
+    "category": "해시·인증",
+    "relatedTerms": [
+      "패스워드",
+      "VPN",
+      "WPA"
+    ],
+    "examFrequency": 12
+  },
+  {
+    "term": "접근통제",
+    "shortDefinition": "주체의 객체 접근을 정책에 따라 허용·거부하는 보안 메커니즘",
+    "fullDefinition": "Access Control. 인가된 사용자(주체)만 자원(객체)에 접근할 수 있도록 제어하는 보안 기능이다.\n            주요 모델: DAC(임의적), MAC(강제적), RBAC(역할 기반), ABAC(속성 기반).\n            구성 요소: 주체(Subject), 객체(Object), 접근 권한(Permission).\n            접근통제 행렬, ACL(접근통제 목록), CL(능력 목록) 등으로 구현한다.",
+    "category": "접근통제",
+    "relatedTerms": [
+      "DAC",
+      "RBAC",
+      "BLP",
+      "MAC"
+    ],
+    "examFrequency": 41
+  },
+  {
+    "term": "DAC",
+    "shortDefinition": "자원 소유자가 접근 권한을 임의로 부여하는 접근통제",
+    "fullDefinition": "Discretionary Access Control. 자원의 소유자(owner)가 자신의 판단으로 다른 사용자에게 권한을 부여·철회할 수 있는 접근통제 방식이다.\n            유닉스/리눅스의 파일 퍼미션(chmod), Windows의 NTFS 권한이 DAC의 대표적 구현이다.\n            유연하지만, 트로이목마를 통한 권한 유출에 취약한 단점이 있다.",
+    "category": "접근통제",
+    "relatedTerms": [
+      "접근통제",
+      "RBAC",
+      "BLP",
+      "chmod"
+    ],
+    "examFrequency": 15
+  },
+  {
+    "term": "RBAC",
+    "shortDefinition": "사용자의 역할(Role)에 권한을 부여하는 접근통제 모델",
+    "fullDefinition": "Role-Based Access Control. 사용자에게 직접 권한을 부여하지 않고 '역할'에 권한을 부여한 뒤\n            사용자를 역할에 배정하는 방식. 대규모 조직에서 권한 관리 비용을 크게 줄여준다.\n            최소 권한 원칙과 직무 분리(SoD)를 자연스럽게 구현할 수 있다.\n            NIST 표준 RBAC: Core, Hierarchical, Constrained, Symmetric.",
+    "category": "접근통제",
+    "relatedTerms": [
+      "DAC",
+      "BLP",
+      "접근통제"
+    ],
+    "examFrequency": 11
+  },
+  {
+    "term": "BLP",
+    "shortDefinition": "기밀성 중심의 강제적 접근통제(MAC) 모델",
+    "fullDefinition": "Bell-LaPadula 모델. 군사 환경의 기밀성 보장을 목적으로 고안된 MAC 계열 모델이다.\n            핵심 규칙: No-Read-Up(상위 등급 읽기 금지, Simple Security Property)과 No-Write-Down(하위 등급 쓰기 금지, *-Property).\n            기밀성에 초점을 맞추며, 무결성 중심의 Biba 모델과 대칭적인 관계에 있다.",
+    "category": "접근통제",
+    "relatedTerms": [
+      "접근통제",
+      "RBAC",
+      "DAC"
+    ],
+    "examFrequency": 7
+  },
+  {
+    "term": "보안등급",
+    "shortDefinition": "정보·사용자에 부여하는 기밀 수준 분류 등급",
+    "fullDefinition": "MAC(강제적 접근통제)에서 정보와 사용자에게 보안 등급(Security Level)을 부여한다.\n            군사 등급: 1등급(비밀 아님) < 2등급(대외비) < 3등급(비밀) < 4등급(극비).\n            BLP 모델에서 주체의 인가 등급(Clearance)이 객체의 분류 등급(Classification)보다 높거나 같아야 읽기(Read)가 허용된다.",
+    "category": "접근통제",
+    "relatedTerms": [
+      "BLP",
+      "접근통제"
+    ],
+    "examFrequency": 14
+  },
+  {
+    "term": "TCP",
+    "shortDefinition": "신뢰성 있는 연결 지향형 전송 계층 프로토콜",
+    "fullDefinition": "Transmission Control Protocol. 3-Way Handshake(SYN→SYN+ACK→ACK)로 연결을 설정하고,\n            순서 보장·흐름 제어·혼잡 제어·오류 검출을 제공하는 신뢰성 있는 전송 프로토콜이다.\n            HTTP, HTTPS, FTP, SSH, SMTP 등 대부분의 애플리케이션이 TCP를 사용한다.\n            SYN Flooding 공격은 TCP 연결 설정 과정의 취약점을 악용한다.",
+    "category": "네트워크 기초",
+    "relatedTerms": [
+      "UDP",
+      "ICMP",
+      "DoS",
+      "SSL"
+    ],
+    "examFrequency": 152
+  },
+  {
+    "term": "UDP",
+    "shortDefinition": "비연결형·비신뢰성의 경량 전송 계층 프로토콜",
+    "fullDefinition": "User Datagram Protocol. 연결 설정 없이 데이터그램을 전송하며, 순서 보장·재전송·흐름 제어를 제공하지 않는다.\n            오버헤드가 적어 실시간 서비스(DNS, VoIP, 스트리밍, 온라인 게임)에 적합하다.\n            UDP Flooding 공격은 대량의 UDP 패킷으로 대역폭을 소진시킨다.\n            포트 번호: DNS(53), DHCP(67/68), SNMP(161/162), TFTP(69).",
+    "category": "네트워크 기초",
+    "relatedTerms": [
+      "TCP",
+      "DNS",
+      "ICMP"
+    ],
+    "examFrequency": 50
+  },
+  {
+    "term": "ICMP",
+    "shortDefinition": "IP 계층의 오류 보고 및 진단 프로토콜",
+    "fullDefinition": "Internet Control Message Protocol. IP 패킷 전달 과정에서 발생하는 오류를 보고하고 네트워크 진단 기능을 제공한다.\n            주요 메시지: Echo Request/Reply(ping), Destination Unreachable, Time Exceeded(traceroute), Redirect.\n            보안 위협: Smurf 공격(ICMP 브로드캐스트), Ping of Death(비정상 크기 ICMP), ICMP Redirect 공격.",
+    "category": "네트워크 기초",
+    "relatedTerms": [
+      "TCP",
+      "ARP",
+      "DoS",
+      "스푸핑"
+    ],
+    "examFrequency": 72
+  },
+  {
+    "term": "ARP",
+    "shortDefinition": "IP 주소를 MAC 주소로 변환하는 주소 해석 프로토콜",
+    "fullDefinition": "Address Resolution Protocol. 동일 네트워크 내에서 IP 주소에 대응하는 MAC 주소를 알아내기 위한 프로토콜이다.\n            ARP Request(브로드캐스트)를 보내면 해당 IP의 호스트가 ARP Reply(유니캐스트)로 응답한다.\n            ARP 캐시(테이블)에 IP-MAC 매핑을 임시 저장하며, 인증 메커니즘이 없어 ARP Spoofing에 취약하다.",
+    "category": "네트워크 기초",
+    "relatedTerms": [
+      "스푸핑",
+      "ARP Spoofing",
+      "ICMP",
+      "MAC"
+    ],
+    "examFrequency": 68
+  },
+  {
+    "term": "DNS",
+    "shortDefinition": "도메인 이름을 IP 주소로 변환하는 네임 서비스",
+    "fullDefinition": "Domain Name System. 계층적 분산 데이터베이스로 도메인 이름(예: example.com)을 IP 주소로 변환한다.\n            DNS 서버 유형: Root → TLD → Authoritative → Recursive(Caching).\n            보안 위협: DNS Cache Poisoning, DNS Spoofing, DNS Amplification DDoS.\n            DNSSEC은 DNS 응답에 전자서명을 추가하여 위변조를 방지한다. UDP 53번 포트를 사용한다.",
+    "category": "네트워크 기초",
+    "relatedTerms": [
+      "스푸핑",
+      "UDP",
+      "DDoS"
+    ],
+    "examFrequency": 53
+  },
+  {
+    "term": "NAT",
+    "shortDefinition": "사설 IP와 공인 IP를 변환하는 네트워크 주소 변환",
+    "fullDefinition": "Network Address Translation. 사설 IP 주소를 공인 IP 주소로 변환하여 인터넷에 접속하게 한다.\n            IPv4 주소 부족 문제를 완화하고, 내부 네트워크 구조를 외부에 은닉하는 보안 효과가 있다.\n            유형: 정적 NAT(1:1), 동적 NAT(N:M), PAT/NAPT(N:1, 포트 구분).\n            방화벽·라우터에서 구현되며, DMZ 구성 시에도 활용된다.",
+    "category": "네트워크 기초",
+    "relatedTerms": [
+      "방화벽",
+      "DMZ",
+      "VPN",
+      "라우터"
+    ],
+    "examFrequency": 65
+  },
+  {
+    "term": "라우터",
+    "shortDefinition": "서로 다른 네트워크를 연결하고 최적 경로를 결정하는 장비",
+    "fullDefinition": "Router. OSI 3계층(네트워크 계층)에서 동작하며 IP 주소를 기반으로 패킷의 최적 경로를 결정한다.\n            라우팅 프로토콜: 정적 라우팅, RIP(거리 벡터), OSPF(링크 상태), BGP(경로 벡터).\n            ACL(접근제어 목록)을 설정하여 패킷 필터링 기능(기본적 방화벽 역할)을 수행할 수도 있다.",
+    "category": "네트워크 기초",
+    "relatedTerms": [
+      "NAT",
+      "방화벽",
+      "스위치",
+      "DMZ"
+    ],
+    "examFrequency": 15
+  },
+  {
+    "term": "스위치",
+    "shortDefinition": "MAC 주소 기반으로 프레임을 전달하는 2계층 장비",
+    "fullDefinition": "Switch. OSI 2계층(데이터 링크 계층)에서 MAC 주소 테이블을 참조하여 프레임을 목적지 포트로 전달한다.\n            허브와 달리 각 포트가 독립적인 충돌 도메인을 형성하여 대역폭을 효율적으로 사용한다.\n            보안 위협: MAC Flooding(스위치를 허브처럼 동작하게 만듦), VLAN Hopping, ARP Spoofing.\n            포트 보안, 802.1X 인증, VLAN 분리 등으로 보안을 강화한다.",
+    "category": "네트워크 기초",
+    "relatedTerms": [
+      "ARP",
+      "라우터",
+      "스니핑",
+      "VLAN"
+    ],
+    "examFrequency": 7
+  },
+  {
+    "term": "DMZ",
+    "shortDefinition": "내부망과 외부망 사이의 완충 네트워크 영역",
+    "fullDefinition": "Demilitarized Zone. 외부에 공개해야 하는 서버(웹, 메일, DNS)를 배치하는 별도의 네트워크 영역이다.\n            방화벽 2대(외부-DMZ, DMZ-내부) 또는 방화벽 1대의 3개 인터페이스로 구성한다.\n            외부→DMZ 접근은 제한적 허용, DMZ→내부 접근은 차단이 기본 정책이다.\n            DMZ가 침해되어도 내부 네트워크를 보호할 수 있다.",
+    "category": "네트워크 기초",
+    "relatedTerms": [
+      "방화벽",
+      "NAT",
+      "프록시"
+    ],
+    "examFrequency": 13
+  },
+  {
+    "term": "FTP",
+    "shortDefinition": "파일 전송 프로토콜 — TCP 20/21번 포트 사용",
+    "fullDefinition": "File Transfer Protocol. 클라이언트-서버 간 파일을 전송하기 위한 프로토콜이다.\n            제어 채널(TCP 21)과 데이터 채널(TCP 20, 능동 모드)을 분리 사용한다.\n            Active 모드(서버→클라이언트 연결)와 Passive 모드(클라이언트→서버 연결)가 있다.\n            평문 전송이므로 스니핑에 취약하며, SFTP(SSH 기반) 또는 FTPS(TLS 기반)로 보안을 강화한다.",
+    "category": "네트워크 기초",
+    "relatedTerms": [
+      "TCP",
+      "스니핑",
+      "SSL"
+    ],
+    "examFrequency": 13
+  },
+  {
+    "term": "HTTP",
+    "shortDefinition": "웹 데이터를 전송하는 응용 계층 프로토콜",
+    "fullDefinition": "HyperText Transfer Protocol. 웹브라우저와 웹서버 간 통신을 위한 요청-응답 프로토콜이다.\n            주요 메서드: GET(조회), POST(생성), PUT(수정), DELETE(삭제), HEAD(헤더만 요청).\n            상태 코드: 200(성공), 301/302(리다이렉트), 403(접근 금지), 404(미발견), 500(서버 오류).\n            기밀성이 없으므로 HTTPS(HTTP over TLS)를 사용하여 암호화한다.",
+    "category": "네트워크 기초",
+    "relatedTerms": [
+      "TLS",
+      "SSL",
+      "XSS",
+      "CSRF"
+    ],
+    "examFrequency": 12
+  },
+  {
+    "term": "VLAN",
+    "shortDefinition": "물리적 위치와 무관하게 논리적으로 분리하는 가상 LAN",
+    "fullDefinition": "Virtual LAN. 스위치에서 포트를 논리적으로 그룹화하여 브로드캐스트 도메인을 분리한다.\n            물리적 위치에 관계없이 같은 VLAN에 속한 장비끼리만 통신할 수 있어 보안을 강화한다.\n            VLAN 간 통신은 라우터 또는 L3 스위치를 통해야 한다.\n            802.1Q 태깅으로 프레임에 VLAN ID를 추가하여 트렁크 링크로 전달한다.",
+    "category": "네트워크 기초",
+    "relatedTerms": [
+      "스위치",
+      "라우터",
+      "방화벽"
+    ],
+    "examFrequency": 3
+  },
+  {
+    "term": "방화벽",
+    "shortDefinition": "정책 기반으로 네트워크 트래픽을 허용·차단하는 장치",
+    "fullDefinition": "Firewall. 내·외부 네트워크 경계에서 정책에 따라 트래픽을 필터링한다.\n            유형: 패킷 필터링(1세대), 상태 기반 검사(Stateful, 2세대), 애플리케이션 프록시(3세대), 차세대 방화벽(NGFW).\n            기본 정책은 \"명시적 허용 외 모두 차단\"(Default Deny)이 권장된다.\n            방화벽만으로는 내부 위협, 암호화된 트래픽의 악성 행위를 탐지하기 어렵다.",
+    "category": "네트워크 보안",
+    "relatedTerms": [
+      "IDS",
+      "IPS",
+      "DMZ",
+      "프록시",
+      "NAT"
+    ],
+    "examFrequency": 75
+  },
+  {
+    "term": "IDS",
+    "shortDefinition": "네트워크/호스트의 비정상 활동을 탐지하여 알려주는 시스템",
+    "fullDefinition": "Intrusion Detection System. 네트워크 트래픽이나 시스템 로그를 모니터링하여 침입을 탐지하고 관리자에게 경고한다.\n            탐지 방식: 오용 탐지(Signature 기반, 알려진 공격 패턴 매칭)와 이상 탐지(Anomaly 기반, 정상 행위 프로파일 이탈 감지).\n            종류: NIDS(네트워크 기반), HIDS(호스트 기반). 차단 기능은 없으며, IPS가 차단까지 수행한다.",
+    "category": "네트워크 보안",
+    "relatedTerms": [
+      "IPS",
+      "침입탐지",
+      "방화벽"
+    ],
+    "examFrequency": 39
+  },
+  {
+    "term": "IPS",
+    "shortDefinition": "침입을 탐지하고 자동으로 차단까지 수행하는 시스템",
+    "fullDefinition": "Intrusion Prevention System. IDS의 탐지 기능에 능동적 차단(패킷 드롭, 세션 종료)을 추가한 시스템이다.\n            네트워크 인라인(In-line)에 배치되어 실시간으로 악성 트래픽을 차단한다.\n            오탐(False Positive) 시 정상 트래픽이 차단될 수 있어 튜닝이 중요하다.\n            차세대 방화벽(NGFW)은 방화벽+IPS 기능을 통합한다.",
+    "category": "네트워크 보안",
+    "relatedTerms": [
+      "IDS",
+      "침입탐지",
+      "방화벽"
+    ],
+    "examFrequency": 102
+  },
+  {
+    "term": "침입탐지",
+    "shortDefinition": "시스템·네트워크에서 비인가 활동을 감지하는 보안 기능",
+    "fullDefinition": "Intrusion Detection. 오용 탐지(Misuse Detection)는 알려진 공격 시그니처를 매칭하여 탐지하고,\n            이상 탐지(Anomaly Detection)는 정상 패턴에서 벗어난 행위를 탐지한다.\n            오용 탐지는 정확도가 높지만 새로운 공격(Zero-day)을 탐지하지 못하고,\n            이상 탐지는 새로운 공격도 탐지 가능하지만 오탐률이 높다.",
+    "category": "네트워크 보안",
+    "relatedTerms": [
+      "IDS",
+      "IPS",
+      "방화벽"
+    ],
+    "examFrequency": 40
+  },
+  {
+    "term": "IPsec",
+    "shortDefinition": "네트워크 계층(Layer 3) VPN·보안 프로토콜 제품군",
+    "fullDefinition": "IP 패킷에 암호화·인증·무결성을 제공하는 IETF 표준 보안 프로토콜.\n            AH(Authentication Header)는 인증·무결성만, ESP(Encapsulating Security Payload)는\n            기밀성까지 제공한다. IKE로 SA(Security Association)를 협상하며 전송 모드·터널 모드를 지원한다.\n            VPN 구축의 핵심 프로토콜이며, IPv6에서는 필수 구현으로 권장된다.",
+    "category": "네트워크 보안",
+    "relatedTerms": [
+      "VPN",
+      "TLS",
+      "Diffie-Hellman",
+      "ESP"
+    ],
+    "examFrequency": 62
+  },
+  {
+    "term": "TLS",
+    "shortDefinition": "전송 계층 위에서 기밀성·무결성을 제공하는 표준 프로토콜",
+    "fullDefinition": "Transport Layer Security. SSL의 후속 표준으로, 현재 TLS 1.3이 최신이다.\n            Handshake(ClientHello→ServerHello→Certificate→KeyExchange→Finished)를 통해\n            세션 키를 협상하고 이후 데이터를 암호화한다.\n            TLS 1.3은 1-RTT Handshake로 성능을 개선하고, 취약한 암호 스위트를 제거했다.\n            HTTPS = HTTP over TLS.",
+    "category": "네트워크 보안",
+    "relatedTerms": [
+      "SSL",
+      "PKI",
+      "IPsec",
+      "Diffie-Hellman",
+      "인증서"
+    ],
+    "examFrequency": 42
+  },
+  {
+    "term": "SSL",
+    "shortDefinition": "TLS의 전신 — 넷스케이프가 개발한 보안 소켓 계층",
+    "fullDefinition": "Secure Sockets Layer. 넷스케이프가 개발한 전송 계층 보안 프로토콜이다.\n            SSL 3.0을 기반으로 표준화된 것이 TLS 1.0이며, 현재 SSL 2.0/3.0은 모두 폐기되었다.\n            프로토콜 구조: Record Protocol(데이터 분할·압축·암호화), Handshake Protocol(키 협상),\n            Change Cipher Spec Protocol, Alert Protocol.\n            Heartbleed 취약점(OpenSSL)이 대표적 보안 사건이다.",
+    "category": "네트워크 보안",
+    "relatedTerms": [
+      "TLS",
+      "PKI",
+      "인증서"
+    ],
+    "examFrequency": 82
+  },
+  {
+    "term": "VPN",
+    "shortDefinition": "공중망 위에 암호화된 터널을 구성하는 가상 사설 네트워크",
+    "fullDefinition": "Virtual Private Network. 인터넷(공중망) 위에 암호화된 터널을 만들어 사설 네트워크처럼 안전하게 통신한다.\n            프로토콜: IPsec VPN(L3), SSL/TLS VPN(L4~L7), PPTP(L2, 취약), L2TP/IPsec.\n            구현 형태: Site-to-Site VPN(지사 간 연결), Remote Access VPN(원격 접속).\n            터널링(Tunneling), 암호화, 인증이 VPN의 3대 핵심 기술이다.",
+    "category": "네트워크 보안",
+    "relatedTerms": [
+      "IPsec",
+      "TLS",
+      "SSL",
+      "NAT"
+    ],
+    "examFrequency": 50
+  },
+  {
+    "term": "프록시",
+    "shortDefinition": "클라이언트와 서버 사이에서 중계 역할을 하는 서버",
+    "fullDefinition": "Proxy Server. 클라이언트의 요청을 대신 전달하고 응답을 중계하는 중간 서버이다.\n            Forward Proxy: 클라이언트를 대신해 외부 서버에 접속 (내부→외부, 접근 제어·캐싱).\n            Reverse Proxy: 외부 요청을 내부 서버로 분배 (부하 분산, WAF).\n            애플리케이션 게이트웨이 방화벽은 프록시 방식으로 동작하며 애플리케이션 계층까지 검사한다.",
+    "category": "네트워크 보안",
+    "relatedTerms": [
+      "방화벽",
+      "DMZ",
+      "NAT"
+    ],
+    "examFrequency": 14
+  },
+  {
+    "term": "SNMP",
+    "shortDefinition": "네트워크 장비를 모니터링·관리하는 프로토콜",
+    "fullDefinition": "Simple Network Management Protocol. 네트워크 장비(라우터, 스위치, 서버)의 상태를 모니터링하고 설정을 관리한다.\n            구성: Manager(관리 시스템), Agent(관리 대상), MIB(관리 정보 베이스).\n            SNMPv1/v2c는 커뮤니티 문자열로 인증하여 보안이 취약하고, SNMPv3에서 암호화·인증이 추가되었다.\n            UDP 161(Agent)/162(Trap) 포트를 사용한다.",
+    "category": "네트워크 보안",
+    "relatedTerms": [
+      "UDP",
+      "로그",
+      "방화벽"
+    ],
+    "examFrequency": 4
+  },
+  {
+    "term": "DoS",
+    "shortDefinition": "서비스 가용성을 떨어뜨리는 서비스 거부 공격",
+    "fullDefinition": "Denial of Service. 시스템·네트워크 자원을 고갈시켜 정상 사용자의 서비스 이용을 방해하는 공격이다.\n            유형: SYN Flooding(반개방 연결 고갈), Smurf(ICMP 브로드캐스트 증폭), Land(출발지=목적지 IP),\n            Teardrop(IP 단편화 오프셋 조작), Ping of Death(비정상 ICMP 크기), Slowloris(HTTP 느린 전송).\n            DDoS는 다수의 좀비 호스트를 동원한 분산형 DoS이다.",
+    "category": "네트워크 공격",
+    "relatedTerms": [
+      "DDoS",
+      "TCP",
+      "ICMP",
+      "가용성"
+    ],
+    "examFrequency": 68
+  },
+  {
+    "term": "DDoS",
+    "shortDefinition": "다수 호스트를 이용한 분산 서비스 거부 공격",
+    "fullDefinition": "Distributed Denial of Service. 공격자가 다수의 좀비 호스트(봇넷)를 제어해 동시에 트래픽을\n            발생시켜 대상 서비스의 가용성을 떨어뜨린다.\n            유형: 대역폭 소진(UDP Flooding, ICMP Flooding), 자원 소진(SYN Flooding), 애플리케이션 계층(HTTP Flooding).\n            대응: Rate Limiting, Scrubbing Center, Anycast DNS, CDN, ISP 협조.",
+    "category": "네트워크 공격",
+    "relatedTerms": [
+      "DoS",
+      "방화벽",
+      "가용성"
+    ],
+    "examFrequency": 36
+  },
+  {
+    "term": "스푸핑",
+    "shortDefinition": "출발지 정보를 위조하여 신뢰를 악용하는 공격 기법",
+    "fullDefinition": "Spoofing. 패킷의 출발지 IP, MAC, 이메일 주소 등을 위조하는 공격이다.\n            유형: IP Spoofing(출발지 IP 위조), ARP Spoofing(MAC 위조), DNS Spoofing(DNS 응답 위조),\n            이메일 Spoofing(발신자 위조). 대부분의 DoS·MITM 공격의 기반 기술이다.\n            대응: Ingress Filtering, 정적 ARP 바인딩, DNSSEC, SPF/DKIM/DMARC.",
+    "category": "네트워크 공격",
+    "relatedTerms": [
+      "ARP Spoofing",
+      "스니핑",
+      "DNS",
+      "DoS"
+    ],
+    "examFrequency": 43
+  },
+  {
+    "term": "ARP Spoofing",
+    "shortDefinition": "ARP 캐시 변조로 LAN 트래픽을 가로채는 공격",
+    "fullDefinition": "공격자가 위조된 ARP 응답을 보내 피해자의 ARP 캐시의 IP-MAC 매핑을 변조한다.\n            결과적으로 공격자가 MITM(중간자) 위치를 차지해 LAN 내부 트래픽을 스니핑·조작할 수 있다.\n            대응: 정적 ARP 바인딩, DAI(Dynamic ARP Inspection), 802.1X 인증, 트래픽 암호화.",
+    "category": "네트워크 공격",
+    "relatedTerms": [
+      "ARP",
+      "스니핑",
+      "스푸핑"
+    ],
+    "examFrequency": 10
+  },
+  {
+    "term": "스니핑",
+    "shortDefinition": "네트워크 트래픽을 도청하여 정보를 탈취하는 공격",
+    "fullDefinition": "Sniffing. 네트워크 인터페이스를 프로미스큐어스(Promiscuous) 모드로 설정하여 자신에게 향하지 않는 패킷까지 캡처한다.\n            허브 환경에서는 모든 트래픽이 노출되고, 스위치 환경에서는 ARP Spoofing이나 포트 미러링을 이용한다.\n            대응: SSH, HTTPS, VPN 등 암호화 통신 사용, 스위치 포트 보안 설정.\n            대표 도구: Wireshark, tcpdump.",
+    "category": "네트워크 공격",
+    "relatedTerms": [
+      "ARP Spoofing",
+      "스푸핑",
+      "방화벽"
+    ],
+    "examFrequency": 39
+  },
+  {
+    "term": "WEP",
+    "shortDefinition": "초기 무선랜 보안 프로토콜 — RC4 기반, 현재 취약",
+    "fullDefinition": "Wired Equivalent Privacy. 802.11 초기 무선랜 보안 표준으로, RC4 스트림 암호를 사용한다.\n            24비트 IV(초기화 벡터)가 너무 짧아 IV 충돌이 빈번하게 발생하며,\n            FMS 공격 등으로 수분 내에 키를 추출할 수 있어 현재는 사용이 금지된 수준이다.\n            WPA → WPA2 → WPA3 순으로 보안이 강화되었다.",
+    "category": "무선 보안",
+    "relatedTerms": [
+      "WPA",
+      "무선"
+    ],
+    "examFrequency": 38
+  },
+  {
+    "term": "WPA",
+    "shortDefinition": "WEP를 보완한 무선랜 보안 프로토콜 (TKIP 사용)",
+    "fullDefinition": "Wi-Fi Protected Access. WEP의 취약점을 보완하기 위해 802.11i 표준의 일부를 선반영한 과도기 프로토콜이다.\n            TKIP(Temporal Key Integrity Protocol)를 사용하여 패킷마다 다른 키를 생성한다.\n            WPA2는 AES 기반의 CCMP를 사용하여 보안을 크게 강화했다.\n            WPA3는 SAE(동시 인증 등가) 프로토콜로 오프라인 사전 공격을 방지한다.\n            인증: PSK(사전 공유 키, 개인용) 또는 802.1X(엔터프라이즈, RADIUS 연동).",
+    "category": "무선 보안",
+    "relatedTerms": [
+      "WEP",
+      "무선"
+    ],
+    "examFrequency": 36
+  },
+  {
+    "term": "무선",
+    "shortDefinition": "무선랜(Wi-Fi) 보안 기술과 표준의 총칭",
+    "fullDefinition": "IEEE 802.11 표준 기반의 무선 네트워크(Wi-Fi) 보안 기술이다.\n            보안 프로토콜 발전: WEP(RC4, 취약) → WPA(TKIP) → WPA2(AES-CCMP) → WPA3(SAE).\n            인증: Open(무인증), PSK(사전 공유 키), 802.1X(EAP+RADIUS).\n            위협: 불법 AP(Rogue AP), Evil Twin, 무선 스니핑, WPS PIN 공격.\n            SSID 숨김은 보안 수단으로 불충분하며, 강력한 암호화와 인증이 필수이다.",
+    "category": "무선 보안",
+    "relatedTerms": [
+      "WEP",
+      "WPA",
+      "RADIUS"
+    ],
+    "examFrequency": 12
+  },
+  {
+    "term": "SQL Injection",
+    "shortDefinition": "사용자 입력을 통한 SQL 구문 변조 공격",
+    "fullDefinition": "검증되지 않은 입력이 SQL 쿼리에 그대로 삽입되면서 공격자가 원하는 SQL 구문을 실행하게 되는 공격.\n            데이터 유출, 인증 우회, 권한 상승을 일으킬 수 있다.\n            근본적 대응: Prepared Statement(파라미터 바인딩) + 입력 검증 + 최소 권한 DB 계정.\n            유형: 일반 SQL Injection, Blind SQL Injection, Error-based, Union-based.",
+    "category": "웹 보안",
+    "relatedTerms": [
+      "XSS",
+      "CSRF",
+      "OWASP"
+    ],
+    "examFrequency": 18
+  },
+  {
+    "term": "XSS",
+    "shortDefinition": "웹 페이지에 악성 스크립트를 주입하는 클라이언트 사이드 공격",
+    "fullDefinition": "Cross-Site Scripting. 공격자가 제어하는 스크립트가 피해자의 브라우저에서 실행되도록 하는 공격.\n            유형: Stored(저장형, 게시판 등), Reflected(반사형, URL 파라미터), DOM-based(클라이언트측 DOM 조작).\n            피해: 세션 하이재킹, 쿠키 탈취, 피싱 페이지 삽입, 키로깅.\n            대응: 출력 인코딩(HTML Entity), CSP(Content Security Policy), HttpOnly 쿠키, 입력 검증.",
+    "category": "웹 보안",
+    "relatedTerms": [
+      "SQL Injection",
+      "CSRF",
+      "OWASP"
+    ],
+    "examFrequency": 46
+  },
+  {
+    "term": "CSRF",
+    "shortDefinition": "인증된 사용자의 권한으로 의도하지 않은 요청을 전송하는 공격",
+    "fullDefinition": "Cross-Site Request Forgery. 피해자가 로그인된 상태에서 공격자가 조작한 요청을 자동으로 전송하게 만드는 공격이다.\n            예: 이메일의 이미지 태그에 송금 URL을 삽입하면 열람만으로 송금이 실행될 수 있다.\n            대응: CSRF 토큰(Anti-CSRF Token), Referer/Origin 헤더 검증, SameSite 쿠키 속성.\n            XSS와 달리 스크립트 실행이 아닌 '요청 위조'가 핵심이다.",
+    "category": "웹 보안",
+    "relatedTerms": [
+      "XSS",
+      "SQL Injection",
+      "OWASP"
+    ],
+    "examFrequency": 21
+  },
+  {
+    "term": "OWASP",
+    "shortDefinition": "웹 애플리케이션 보안을 위한 국제 오픈 커뮤니티",
+    "fullDefinition": "Open Web Application Security Project. 웹 보안 취약점 Top 10 목록을 주기적으로 발표한다.\n            OWASP Top 10 (2021): Broken Access Control, Cryptographic Failures, Injection, Insecure Design,\n            Security Misconfiguration, Vulnerable Components, Auth Failures, Data Integrity Failures, Logging Failures, SSRF.\n            웹 취약점 점검·보안 개발 가이드·도구(ZAP 등)를 제공한다.",
+    "category": "웹 보안",
+    "relatedTerms": [
+      "SQL Injection",
+      "XSS",
+      "CSRF"
+    ],
+    "examFrequency": 13
+  },
+  {
+    "term": "피싱",
+    "shortDefinition": "신뢰할 수 있는 기관을 사칭하여 개인정보를 탈취하는 사기",
+    "fullDefinition": "Phishing. 이메일·메시지·가짜 웹사이트 등을 이용해 금융기관·공공기관 등을 사칭하여\n            개인정보(ID, 비밀번호, 카드번호)를 탈취하는 사회공학 공격이다.\n            변형: 스피어 피싱(특정 대상 타겟), 웨일링(고위 임원 타겟), 스미싱(SMS), 보이스 피싱(전화).\n            대응: 발신자 확인, URL 확인, 다중 인증(MFA), 보안 교육.",
+    "category": "사회공학",
+    "relatedTerms": [
+      "스미싱",
+      "파밍",
+      "사회공학"
+    ],
+    "examFrequency": 17
+  },
+  {
+    "term": "파밍",
+    "shortDefinition": "DNS를 변조하여 가짜 사이트로 유도하는 공격",
+    "fullDefinition": "Pharming. DNS 서버를 해킹하거나 호스트 파일을 변조하여 사용자가 정상 URL을 입력해도\n            공격자가 만든 가짜 사이트로 접속하게 만드는 공격이다.\n            피싱과 달리 사용자가 직접 정확한 URL을 입력해도 속을 수 있어 더 위험하다.\n            대응: DNSSEC, hosts 파일 변조 감시, 보안 DNS 사용, SSL 인증서 확인.",
+    "category": "사회공학",
+    "relatedTerms": [
+      "피싱",
+      "DNS",
+      "스푸핑"
+    ],
+    "examFrequency": 13
+  },
+  {
+    "term": "스미싱",
+    "shortDefinition": "SMS 문자를 이용한 피싱 공격",
+    "fullDefinition": "SMiShing (SMS + Phishing). 악성 URL이 포함된 문자 메시지를 보내 개인정보 탈취, 악성 앱 설치를 유도하는 공격이다.\n            택배 배송, 공공기관 안내, 지인 사칭 등의 형태로 발생한다.\n            대응: 출처 불명 URL 클릭 금지, 앱 설치 시 공식 스토어만 이용, 스팸 필터링.",
+    "category": "사회공학",
+    "relatedTerms": [
+      "피싱",
+      "파밍",
+      "사회공학"
+    ],
+    "examFrequency": 10
+  },
+  {
+    "term": "사회공학",
+    "shortDefinition": "사람의 심리적 취약점을 이용하여 정보를 탈취하는 비기술적 공격",
+    "fullDefinition": "Social Engineering. 기술적 해킹이 아닌 인간의 신뢰·두려움·호기심 등 심리를 악용하여 정보를 얻는 공격이다.\n            기법: 피싱, 프리텍스팅(사칭), 베이팅(미끼), 테일게이팅(따라 들어가기), 숄더 서핑(어깨 넘어 훔쳐보기).\n            기술적 보안 조치로는 방어하기 어려우며, 보안 인식 교육이 가장 효과적인 대응이다.",
+    "category": "사회공학",
+    "relatedTerms": [
+      "피싱",
+      "스미싱",
+      "파밍"
+    ],
+    "examFrequency": 12
+  },
+  {
+    "term": "악성코드",
+    "shortDefinition": "시스템에 피해를 주기 위해 설계된 소프트웨어의 총칭",
+    "fullDefinition": "Malware (Malicious Software). 바이러스, 웜, 트로이목마, 랜섬웨어, 스파이웨어, 애드웨어, 루트킷, 백도어 등을 포괄하는 용어이다.\n            감염 경로: 이메일 첨부, 악성 웹사이트, USB, 소프트웨어 취약점.\n            대응: 백신(안티바이러스), 최신 패치 적용, 네트워크 모니터링, 샌드박스 분석.",
+    "category": "악성코드",
+    "relatedTerms": [
+      "바이러스",
+      "웜",
+      "트로이목마",
+      "랜섬웨어"
+    ],
+    "examFrequency": 49
+  },
+  {
+    "term": "바이러스",
+    "shortDefinition": "다른 프로그램에 기생하여 자기 복제하는 악성코드",
+    "fullDefinition": "Computer Virus. 정상 프로그램이나 파일에 자신의 코드를 삽입(감염)하여 복제·전파되는 악성코드이다.\n            숙주 파일이 필요하며, 사용자의 실행 동작에 의해 활성화된다.\n            유형: 부트 바이러스, 파일 바이러스, 매크로 바이러스, 다형성(Polymorphic), 변형(Metamorphic).\n            웜과 달리 독립 실행이 불가능하고 반드시 숙주 프로그램이 필요하다.",
+    "category": "악성코드",
+    "relatedTerms": [
+      "웜",
+      "트로이목마",
+      "악성코드"
+    ],
+    "examFrequency": 45
+  },
+  {
+    "term": "웜",
+    "shortDefinition": "스스로 복제·전파되는 독립 실행형 악성코드",
+    "fullDefinition": "Worm. 숙주 파일 없이 독립적으로 실행되며 네트워크 취약점이나 사회공학을 이용해\n            스스로 복제·전파되는 악성코드이다. 바이러스와 달리 다른 파일을 감염시키지 않아도 되며,\n            네트워크 대역폭을 빠르게 소모시킬 수 있다.\n            대표 사례: Code Red, SQL Slammer, WannaCry, Conficker.",
+    "category": "악성코드",
+    "relatedTerms": [
+      "바이러스",
+      "트로이목마",
+      "악성코드",
+      "랜섬웨어"
+    ],
+    "examFrequency": 29
+  },
+  {
+    "term": "트로이목마",
+    "shortDefinition": "정상 프로그램으로 위장한 악성코드",
+    "fullDefinition": "Trojan Horse. 유용한 프로그램으로 위장하여 사용자가 스스로 설치하도록 유도하는 악성코드이다.\n            자기 복제 기능은 없으나, 백도어 설치, 정보 탈취, 원격 제어(RAT) 등의 악성 행위를 수행한다.\n            DAC(임의적 접근통제) 환경에서 특히 위험하며, 사용자의 권한으로 민감 정보에 접근할 수 있다.",
+    "category": "악성코드",
+    "relatedTerms": [
+      "바이러스",
+      "웜",
+      "악성코드",
+      "백도어"
+    ],
+    "examFrequency": 19
+  },
+  {
+    "term": "랜섬웨어",
+    "shortDefinition": "파일을 암호화하고 금전을 요구하는 악성코드",
+    "fullDefinition": "Ransomware. 피해자의 파일을 암호화하거나 시스템을 잠금하고 복구 대가로 금전(주로 암호화폐)을 요구한다.\n            대표 사례: WannaCry(2017, EternalBlue 취약점), Petya, Ryuk, LockBit.\n            대응: 정기 백업(3-2-1 규칙), 최신 패치, 네트워크 분리, 이메일 필터링, EDR.\n            백업이 가장 근본적인 대응책이며, 몸값 지불은 권장되지 않는다.",
+    "category": "악성코드",
+    "relatedTerms": [
+      "악성코드",
+      "백업",
+      "웜"
+    ],
+    "examFrequency": 21
+  },
+  {
+    "term": "버퍼 오버플로우",
+    "shortDefinition": "할당된 버퍼 경계를 넘는 데이터 기록으로 인한 메모리 손상 공격",
+    "fullDefinition": "Buffer Overflow. 프로그램이 버퍼 크기를 검사하지 않고 데이터를 복사할 때 발생한다.\n            스택 오버플로우: 반환 주소를 덮어써 셸코드 실행.\n            힙 오버플로우: 힙 메타데이터를 조작하여 임의 코드 실행.\n            방어 기법: ASLR(주소 공간 배치 무작위화), DEP/NX(실행 방지), Stack Canary, SafeSEH.",
+    "category": "시스템 보안",
+    "relatedTerms": [
+      "웜",
+      "악성코드"
+    ],
+    "examFrequency": 9
+  },
+  {
+    "term": "리눅스",
+    "shortDefinition": "오픈소스 유닉스 계열 운영체제 — 서버·보안 분야 핵심",
+    "fullDefinition": "Linux. 서버 환경에서 가장 널리 사용되는 오픈소스 운영체제이다.\n            보안 관련 핵심 기능: 파일 퍼미션(chmod, chown), 사용자·그룹 관리, 로그 관리(syslog, /var/log),\n            방화벽(iptables/nftables), SELinux/AppArmor(MAC 구현), PAM(인증 모듈).\n            주요 보안 파일: /etc/passwd, /etc/shadow, /etc/group, /etc/sudoers.",
+    "category": "시스템 보안",
+    "relatedTerms": [
+      "유닉스",
+      "chmod",
+      "로그",
+      "윈도우"
+    ],
+    "examFrequency": 84
+  },
+  {
+    "term": "유닉스",
+    "shortDefinition": "다중 사용자·다중 작업 운영체제 — 리눅스의 기반",
+    "fullDefinition": "Unix. 1970년대 AT&T Bell Labs에서 개발된 운영체제로, 리눅스·macOS 등의 기반이다.\n            보안 특징: 파일 소유자·그룹·기타 권한 체계(rwx), SUID/SGID/Sticky Bit,\n            프로세스 권한 분리, /etc/shadow의 해시 패스워드 저장.\n            SetUID 비트가 설정된 프로그램은 소유자 권한으로 실행되어 권한 상승 공격의 대상이 된다.",
+    "category": "시스템 보안",
+    "relatedTerms": [
+      "리눅스",
+      "chmod",
+      "로그"
+    ],
+    "examFrequency": 49
+  },
+  {
+    "term": "윈도우",
+    "shortDefinition": "마이크로소프트 운영체제 — 데스크탑 환경 핵심",
+    "fullDefinition": "Windows. 데스크탑 시장 점유율 1위 운영체제이다.\n            보안 관련 핵심: NTFS 파일 권한(ACL), 레지스트리, 이벤트 로그, Windows Defender,\n            Active Directory(Kerberos 인증), 그룹 정책(GPO), BitLocker(디스크 암호화).\n            주요 보안 로그: 보안 이벤트 로그, 시스템 로그, 애플리케이션 로그.",
+    "category": "시스템 보안",
+    "relatedTerms": [
+      "리눅스",
+      "Kerberos",
+      "로그",
+      "레지스트리"
+    ],
+    "examFrequency": 64
+  },
+  {
+    "term": "chmod",
+    "shortDefinition": "유닉스/리눅스에서 파일 접근 권한을 변경하는 명령어",
+    "fullDefinition": "Change Mode. 파일·디렉터리의 읽기(r=4), 쓰기(w=2), 실행(x=1) 권한을 소유자·그룹·기타에 대해 설정한다.\n            표기법: 숫자(chmod 755 file) 또는 기호(chmod u+x file).\n            특수 권한: SUID(4000), SGID(2000), Sticky Bit(1000).\n            umask는 새 파일 생성 시 기본 권한에서 제외할 비트를 지정한다(예: umask 022 → 파일 644).",
+    "category": "시스템 보안",
+    "relatedTerms": [
+      "리눅스",
+      "유닉스",
+      "DAC",
+      "umask"
+    ],
+    "examFrequency": 18
+  },
+  {
+    "term": "umask",
+    "shortDefinition": "새 파일 생성 시 기본 제외할 권한 비트를 지정하는 명령",
+    "fullDefinition": "User Mask. 새로 생성되는 파일·디렉터리의 기본 권한에서 차감할 퍼미션을 지정한다.\n            기본 파일 권한 666에서 umask를 빼면 실제 권한이 된다 (예: 666 - 022 = 644).\n            기본 디렉터리 권한은 777이므로 umask 022면 755가 된다.\n            보안을 위해 umask 027 이상을 권장(그룹 읽기만, 기타 접근 불가).",
+    "category": "시스템 보안",
+    "relatedTerms": [
+      "chmod",
+      "리눅스",
+      "유닉스"
+    ],
+    "examFrequency": 11
+  },
+  {
+    "term": "로그",
+    "shortDefinition": "시스템·네트워크 활동을 기록하는 감사 추적 데이터",
+    "fullDefinition": "Log. 시스템의 모든 활동을 시간순으로 기록하여 보안 사고 분석·감사·포렌식에 활용한다.\n            리눅스: syslog(/var/log/messages), auth.log(인증), secure(접근), wtmp/btmp(로그인).\n            윈도우: 이벤트 뷰어(보안/시스템/애플리케이션 로그).\n            로그 관리: 중앙 수집(SIEM), 무결성 보호, 보존 기간 준수, 로그 분석 자동화.",
+    "category": "시스템 보안",
+    "relatedTerms": [
+      "리눅스",
+      "윈도우",
+      "SIEM"
+    ],
+    "examFrequency": 59
+  },
+  {
+    "term": "백업",
+    "shortDefinition": "데이터 손실에 대비한 복사본 생성 및 보관",
+    "fullDefinition": "Backup. 데이터 손실(랜섬웨어, 장애, 재해)에 대비하여 복사본을 별도 저장하는 것이다.\n            유형: 전체 백업(Full), 증분 백업(Incremental, 변경분만), 차등 백업(Differential, 전체 이후 변경분).\n            3-2-1 규칙: 3개 복사본, 2종 이상 매체, 1개는 오프사이트(원격지) 보관.\n            복원 시간: 전체 > 차등 > 증분 순으로 빨라지고, 백업 시간은 반대이다.",
+    "category": "시스템 보안",
+    "relatedTerms": [
+      "랜섬웨어",
+      "재해복구",
+      "가용성"
+    ],
+    "examFrequency": 19
+  },
+  {
+    "term": "레지스트리",
+    "shortDefinition": "윈도우 시스템의 설정·구성 정보를 저장하는 계층형 DB",
+    "fullDefinition": "Windows Registry. 운영체제와 프로그램의 설정, 사용자 환경, 하드웨어 정보를 저장하는 중앙 데이터베이스이다.\n            루트키: HKEY_LOCAL_MACHINE(시스템), HKEY_CURRENT_USER(현재 사용자), HKEY_USERS(전체 사용자),\n            HKEY_CLASSES_ROOT(파일 연결), HKEY_CURRENT_CONFIG(하드웨어 프로필).\n            악성코드가 자동 실행을 위해 Run 키를 조작하는 것이 흔한 공격 방식이다.",
+    "category": "시스템 보안",
+    "relatedTerms": [
+      "윈도우",
+      "악성코드",
+      "로그"
+    ],
+    "examFrequency": 4
+  },
+  {
+    "term": "개인정보보호법",
+    "shortDefinition": "개인정보의 수집·이용·제공을 규율하는 대한민국 기본법",
+    "fullDefinition": "개인을 식별할 수 있는 정보를 보호하기 위한 기본법. 수집·이용 목적의 명시, 동의, 안전한 관리,\n            파기 의무 등을 규정한다. 2020년 개정으로 가명정보 개념이 도입되었고\n            개인정보보호위원회가 전담 감독기관으로 지정되었다.\n            위반 시 과태료·과징금·형사 처벌이 부과될 수 있다.",
+    "category": "법·제도",
+    "relatedTerms": [
+      "ISMS",
+      "개인정보",
+      "정보보호"
+    ],
+    "examFrequency": 66
+  },
+  {
+    "term": "개인정보",
+    "shortDefinition": "살아 있는 개인을 식별할 수 있는 정보",
+    "fullDefinition": "개인정보보호법상 살아 있는 개인에 관한 정보로서, 이름·주민등록번호 등으로 개인을 알아볼 수 있는 정보이다.\n            다른 정보와 쉽게 결합하여 개인을 식별할 수 있는 정보도 포함된다.\n            유형: 고유식별정보(주민번호, 여권번호), 민감정보(건강, 사상), 일반 개인정보(이름, 전화번호).\n            가명정보: 추가 정보 없이는 특정 개인을 알아볼 수 없도록 처리한 정보.",
+    "category": "법·제도",
+    "relatedTerms": [
+      "개인정보보호법",
+      "ISMS"
+    ],
+    "examFrequency": 12
+  },
+  {
+    "term": "ISMS",
+    "shortDefinition": "국내 정보보호 관리체계 인증 제도",
+    "fullDefinition": "Information Security Management System. 조직이 정보자산을 체계적으로 보호하기 위한\n            관리 절차와 통제를 수립·운영하는 체계이며, 국내에서는 KISA(한국인터넷진흥원)가 인증을 주관한다.\n            ISMS-P: 개인정보보호까지 포함한 확장 인증.\n            인증 의무 대상: 정보통신서비스 매출 100억 이상, 이용자 100만 이상 등.\n            국제 표준: ISO 27001 (ISMS의 국제 버전).",
+    "category": "법·제도",
+    "relatedTerms": [
+      "개인정보보호법",
+      "위험분석",
+      "위험관리",
+      "정보보호"
+    ],
+    "examFrequency": 46
+  },
+  {
+    "term": "CC",
+    "shortDefinition": "IT 제품·시스템의 보안성을 평가하는 국제 표준",
+    "fullDefinition": "Common Criteria (ISO/IEC 15408). IT 제품의 보안 기능을 국제적으로 평가하는 표준이다.\n            구성: PP(보호 프로파일, 요구사항), ST(보안 목표 명세서), TOE(평가 대상).\n            EAL(Evaluation Assurance Level): EAL1(기능 시험)~EAL7(정형적 설계 검증) 7단계.\n            상호인정협정(CCRA)을 통해 회원국 간 평가 결과를 상호 인정한다.",
+    "category": "법·제도",
+    "relatedTerms": [
+      "EAL",
+      "ISMS",
+      "보안등급"
+    ],
+    "examFrequency": 134
+  },
+  {
+    "term": "EAL",
+    "shortDefinition": "CC 평가의 보증 수준 등급 (EAL1~EAL7)",
+    "fullDefinition": "Evaluation Assurance Level. CC(Common Criteria)에서 제품의 보안 보증 수준을 나타내는 7단계 등급이다.\n            EAL1: 기능 시험, EAL2: 구조 시험, EAL3: 체계적 시험, EAL4: 체계적 설계·시험·검토,\n            EAL5: 준정형적 설계·시험, EAL6: 준정형적 검증 설계·시험, EAL7: 정형적 검증 설계·시험.\n            실무에서 EAL4가 가장 보편적인 수준이며, EAL5 이상은 매우 드물다.",
+    "category": "법·제도",
+    "relatedTerms": [
+      "CC",
+      "보안등급"
+    ],
+    "examFrequency": 27
+  },
+  {
+    "term": "위험분석",
+    "shortDefinition": "정보자산의 위협·취약점·영향을 식별·평가하는 과정",
+    "fullDefinition": "Risk Analysis. 조직의 정보자산에 대한 위협과 취약점을 식별하고, 위험 수준을 평가하는 과정이다.\n            접근법: 기준선 접근법(체크리스트), 비정형 접근법(전문가 판단), 상세 위험 분석(정량적/정성적), 복합 접근법.\n            위험 = 자산가치 × 위협 × 취약점.\n            위험 처리: 위험 수용, 위험 감소(통제), 위험 전가(보험), 위험 회피(활동 중단).",
+    "category": "법·제도",
+    "relatedTerms": [
+      "위험관리",
+      "ISMS"
+    ],
+    "examFrequency": 21
+  },
+  {
+    "term": "위험관리",
+    "shortDefinition": "위험을 식별·평가하고 적절한 대응 조치를 수행하는 관리 활동",
+    "fullDefinition": "Risk Management. 위험분석 결과를 바탕으로 조직의 위험을 수용 가능한 수준까지 관리하는 전체 과정이다.\n            단계: 위험 식별 → 위험 분석(평가) → 위험 처리 → 모니터링 및 검토.\n            위험 처리 전략: 감소(Reduce), 전가(Transfer), 수용(Accept), 회피(Avoid).\n            잔여 위험(Residual Risk)이 조직의 수용 가능 수준 이내인지 경영진이 최종 판단한다.",
+    "category": "법·제도",
+    "relatedTerms": [
+      "위험분석",
+      "ISMS"
+    ],
+    "examFrequency": 16
+  },
+  {
+    "term": "재해복구",
+    "shortDefinition": "재해 발생 시 IT 시스템을 복구하기 위한 계획·절차",
+    "fullDefinition": "Disaster Recovery (DR). 자연재해·사이버 공격 등으로 IT 시스템이 중단되었을 때 복구하기 위한 계획이다.\n            핵심 지표: RPO(Recovery Point Objective, 허용 데이터 손실량), RTO(Recovery Time Objective, 허용 복구 시간).\n            DR 사이트 유형: Mirror(동기 복제), Hot(실시간 대기), Warm(부분 대기), Cold(장비만 확보).\n            BCP(업무연속성계획)의 핵심 구성 요소이다.",
+    "category": "법·제도",
+    "relatedTerms": [
+      "백업",
+      "가용성",
+      "위험관리"
+    ],
+    "examFrequency": 11
+  },
+  {
+    "term": "DRM",
+    "shortDefinition": "디지털 콘텐츠의 불법 복제·배포를 방지하는 기술",
+    "fullDefinition": "Digital Rights Management. 디지털 콘텐츠의 저작권을 보호하기 위한 기술적 조치이다.\n            기능: 접근 제어(인증된 사용자만), 사용 제어(복사·인쇄 횟수 제한), 추적(워터마킹).\n            구성: 콘텐츠 서버, 라이선스 서버, DRM 클라이언트.\n            패키징(암호화) → 라이선스 발급 → 복호화 재생의 흐름으로 동작한다.",
+    "category": "법·제도",
+    "relatedTerms": [
+      "암호화",
+      "워터마크"
+    ],
+    "examFrequency": 16
+  },
+  {
+    "term": "정보보호",
+    "shortDefinition": "정보의 수집·저장·전송 시 기밀성·무결성·가용성을 보장하는 활동",
+    "fullDefinition": "Information Security. 정보 및 정보시스템을 비인가 접근, 사용, 공개, 변경, 파괴로부터 보호하는 활동이다.\n            기술적 보호(암호화, 방화벽, IDS), 관리적 보호(보안 정책, 교육), 물리적 보호(출입 통제, CCTV)로 구분된다.\n            ISMS, ISO 27001 등 관리체계 인증을 통해 체계적으로 관리한다.",
+    "category": "법·제도",
+    "relatedTerms": [
+      "CIA",
+      "ISMS",
+      "개인정보보호법"
+    ],
+    "examFrequency": 9
+  },
+  {
+    "term": "블록체인",
+    "shortDefinition": "분산 원장 기술로 데이터 무결성을 보장하는 체인 구조",
+    "fullDefinition": "Blockchain. 거래 데이터를 블록 단위로 묶어 해시로 체인 연결한 분산 원장 기술이다.\n            특징: 탈중앙화, 불변성(Immutability), 투명성, 합의 알고리즘(PoW, PoS, PBFT).\n            각 블록은 이전 블록의 해시를 포함하여, 중간 블록 변조 시 이후 모든 블록이 무효화된다.\n            활용: 암호화폐(비트코인, 이더리움), 스마트 컨트랙트, 공급망 관리, 전자투표.",
+    "category": "보안 기술",
+    "relatedTerms": [
+      "해시",
+      "SHA",
+      "무결성"
+    ],
+    "examFrequency": 20
+  },
+  {
+    "term": "포렌식",
+    "shortDefinition": "디지털 증거를 수집·분석하는 법과학적 조사 기법",
+    "fullDefinition": "Digital Forensics. 컴퓨터·네트워크·모바일 기기에서 법적 증거를 수집·보존·분석하는 과학적 절차이다.\n            원칙: 증거 무결성 보장(해시값 기록), 연계보관(Chain of Custody), 적법 절차 준수.\n            절차: 증거 식별 → 수집·보존 → 분석 → 보고서 작성.\n            도구: EnCase, FTK, Autopsy, Volatility(메모리 포렌식).",
+    "category": "보안 기술",
+    "relatedTerms": [
+      "로그",
+      "해시",
+      "무결성"
+    ],
+    "examFrequency": 5
+  },
+  {
+    "term": "스테가노그래피",
+    "shortDefinition": "데이터를 다른 매체에 숨겨 존재 자체를 은닉하는 기법",
+    "fullDefinition": "Steganography. 암호화가 '내용'을 숨기는 것이라면, 스테가노그래피는 '존재 자체'를 숨기는 기법이다.\n            이미지·오디오·동영상 파일의 최하위 비트(LSB)에 비밀 데이터를 삽입하는 방식이 대표적이다.\n            디지털 워터마킹도 스테가노그래피의 응용으로 볼 수 있다.\n            탐지: 통계적 분석(StegAnalysis)으로 숨겨진 데이터의 존재를 추정한다.",
+    "category": "보안 기술",
+    "relatedTerms": [
+      "DRM",
+      "암호화"
+    ],
+    "examFrequency": 4
+  },
+  {
+    "term": "생체인증",
+    "shortDefinition": "지문·홍채·얼굴 등 신체 특성을 이용한 인증 방식",
+    "fullDefinition": "Biometric Authentication. 사용자의 고유한 생체 특성을 이용하여 본인 여부를 확인하는 인증 방식이다.\n            유형: 지문, 홍채, 망막, 얼굴, 음성, 정맥 패턴, 서명, 타이핑 패턴.\n            오류 지표: FAR(False Acceptance Rate, 타인을 본인으로 인식), FRR(False Rejection Rate, 본인을 타인으로 인식).\n            FAR과 FRR이 같아지는 점이 EER(Equal Error Rate)이며, EER이 낮을수록 정확한 시스템이다.",
+    "category": "보안 기술",
+    "relatedTerms": [
+      "패스워드",
+      "OTP",
+      "접근통제"
+    ],
+    "examFrequency": 5
+  }
+]
